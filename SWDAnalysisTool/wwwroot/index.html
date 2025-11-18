@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SWD Analysis Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="badge">Local Toolkit</p>
+      <h1>SWD Analysis Dashboard</h1>
+      <p class="subtitle">Khởi chạy các tác vụ scan, theo dõi tiến độ và duyệt ảnh đã trích xuất – tất cả tại một nơi.</p>
+      <div class="hero-actions">
+        <button id="btnScanAll" class="primary">Quét toàn bộ bài làm</button>
+        <a class="secondary" href="/swagger" target="_blank" rel="noreferrer">Mở Swagger</a>
+      </div>
+      <p class="hint">API URL: <code>https://localhost:5001</code></p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-header">
+        <h2>Batch Jobs</h2>
+        <button id="btnRefreshJobs" class="ghost">Làm mới</button>
+      </div>
+      <div class="card-body">
+        <table>
+          <thead>
+            <tr>
+              <th>Job ID</th>
+              <th>Trạng thái</th>
+              <th>Tiến độ</th>
+              <th>Tổng bài</th>
+              <th>Bắt đầu</th>
+              <th>Kết thúc</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="jobsTableBody">
+            <tr><td colspan="7" class="muted">Chưa có dữ liệu</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h2>Chi tiết Job</h2>
+        </div>
+        <div class="card-body">
+          <form id="jobStatusForm" class="stack">
+            <label for="jobIdInput">Job ID</label>
+            <input type="text" id="jobIdInput" placeholder="Dán Job ID tại đây">
+            <button type="submit" class="primary">Xem trạng thái</button>
+          </form>
+          <div id="jobStatusSummary" class="status-panel muted">Chọn một job để xem chi tiết...</div>
+          <div id="jobStatusSubmissions" class="submission-list muted"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Báo cáo</h2>
+          <button id="btnFetchReport" class="ghost" disabled>Lấy báo cáo</button>
+        </div>
+        <div class="card-body">
+          <div id="jobReportSummary" class="status-panel muted">Báo cáo sẽ hiển thị ở đây khi job hoàn tất.</div>
+          <div id="jobReportPairs" class="pairs-table"></div>
+          <details class="raw-toggle">
+            <summary>Xem JSON đầy đủ</summary>
+            <pre id="jobReportOutput" class="output muted small">Chưa có dữ liệu</pre>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h2>Danh sách ảnh</h2>
+          <button id="btnRefreshStudents" class="ghost">Làm mới</button>
+        </div>
+        <div class="card-body">
+          <p class="muted" id="imagesMeta"></p>
+          <div class="student-list" id="studentsList"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Ảnh của sinh viên</h2>
+          <p id="selectedStudent" class="muted">Chọn một sinh viên để xem ảnh.</p>
+        </div>
+        <div class="card-body">
+          <div class="gallery" id="gallery"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>So sánh bài làm (Gemini)</h2>
+        <p class="muted">Nhập hai studentId để AI phân tích mức độ giống nhau.</p>
+      </div>
+      <div class="card-body compare-grid">
+        <form id="compareForm" class="stack">
+          <label>Student A</label>
+          <input type="text" id="studentAInput" placeholder="Ví dụ: Anhddhse170283">
+          <label>Student B</label>
+          <input type="text" id="studentBInput" placeholder="Ví dụ: AnhKVSE182347">
+          <button type="submit" id="btnCompare" class="primary">So sánh ngay</button>
+          <p class="hint">Tip: bấm vào danh sách ảnh để tự động điền studentId.</p>
+        </form>
+        <div id="compareResult" class="status-panel muted">Kết quả phân tích sẽ xuất hiện ở đây.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>SWD Analysis Tool &middot; Dữ liệu được xử lý cục bộ. Ảnh được phục vụ từ <code>ExtractedImages/</code>.</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
+

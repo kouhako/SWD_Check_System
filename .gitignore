@@ -1,0 +1,29 @@
+# Global ignores for the whole project
+
+# Build artifacts
+bin/
+obj/
+**/bin/
+**/obj/
+.vs/
+
+# OS / editor junk
+Thumbs.db
+*.log
+*.user
+*.suo
+*.rsuser
+
+# Large exam data folders (not cần push lên GitHub)
+SWD392_SU25_PE_2ndFE_Block10w (2)/
+SWD392_SU25_PE_2ndFE_Block10w (2)/ExtractedSolutions/
+SWD392_SU25_PE_2ndFE_Block10w (2)/Student_Solutions/
+SWDAnalysisTool/ExtractedImages/
+
+# Local config / secrets
+SWDAnalysisTool/appsettings.json
+
+# Docker artifacts
+*.pid
+
+

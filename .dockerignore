@@ -1,0 +1,18 @@
+bin/
+obj/
+**/bin/
+**/obj/
+.git
+.gitignore
+README.md
+HUONG_DAN_DAY_DU.md
+SWD392_SU25_PE_2ndFE_Block10w (2)/
+StudentSolutionExtractor/bin/
+StudentSolutionExtractor/obj/
+SWDAnalysisTool/bin/
+SWDAnalysisTool/obj/
+*.user
+*.suo
+.vs/
+Thumbs.db
+
